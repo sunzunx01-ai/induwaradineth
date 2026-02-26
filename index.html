@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DINU PRO | INDUWARA DINETH | FULLSTACK DEV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Poppins:wght@300;600&display=swap');
+
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-pink: #ff0077;
+            --neon-gold: #ffcc00;
+            --bg-dark: #020205;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        body { background: var(--bg-dark); color: #fff; font-family: 'Poppins', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* Custom Cursor */
+        #cursor-dot { position: fixed; width: 6px; height: 6px; background: #fff; border-radius: 50%; z-index: 10001; pointer-events: none; }
+        #cursor-outline { position: fixed; width: 35px; height: 35px; border: 2px solid var(--neon-blue); border-radius: 50%; z-index: 10000; pointer-events: none; transition: 0.15s; }
+
+        canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; background: radial-gradient(circle, #0a0a1a 0%, #020205 100%);
+        }
+
+        .hero h1 {
+            font-family: 'Syncopate', sans-serif; font-size: clamp(2rem, 7vw, 5rem);
+            background: linear-gradient(to right, #fff, var(--neon-blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        /* About Me Section */
+        .about-section {
+            padding: 100px 10%; background: rgba(255, 255, 255, 0.02);
+            text-align: center; border-top: 1px solid #111; border-bottom: 1px solid #111;
+        }
+
+        .about-content { max-width: 800px; margin: 0 auto; line-height: 1.8; font-size: 1.1rem; }
+        .highlight { color: var(--neon-blue); font-weight: bold; }
+
+        /* Offer & Cards */
+        .container { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; padding: 100px 5%; }
+        .price-card {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 320px; padding: 30px; border-radius: 25px; text-align: center;
+            backdrop-filter: blur(20px); transition: 0.5s; position: relative; overflow: hidden;
+        }
+        .price-card:hover { transform: translateY(-15px); border-color: var(--neon-blue); }
+
+        .price { font-size: 2.2rem; font-weight: 700; color: var(--neon-blue); margin: 15px 0; }
+
+        .buy-btn {
+            display: block; width: 100%; padding: 12px; background: transparent; 
+            border: 2px solid var(--neon-blue); color: var(--neon-blue); 
+            border-radius: 12px; font-weight: bold; text-decoration: none; transition: 0.3s;
+        }
+        .buy-btn:hover { background: var(--neon-blue); color: black; box-shadow: 0 0 20px var(--neon-blue); }
+
+        /* Footer GitHub Badge */
+        .footer { padding: 50px; text-align: center; color: #555; font-size: 0.9rem; }
+        .gh-link { color: #fff; text-decoration: none; margin-top: 10px; display: inline-block; }
+
+    </style>
+</head>
+<body>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+    <canvas id="canvas-bg"></canvas>
+
+    <section class="hero">
+        <p style="color: var(--neon-blue); letter-spacing: 5px; margin-bottom: 15px;">MEET THE PRODIGY</p>
+        <h1>INDUWARA DINETH</h1>
+        <p style="color: #888; letter-spacing: 10px;">(DINU)</p>
+    </section>
+
+    <section class="about-section">
+        <h2 style="font-family: 'Syncopate', sans-serif; color: var(--neon-pink); margin-bottom: 30px;">ABOUT ME</h2>
+        <div class="about-content">
+            <p>
+                මම <span class="highlight">Induwara Dineth (Dinu)</span>. මම ඉගෙන ගන්නේ <span class="highlight">කලවාණ ජාතික පාසලේ (Kalawana National School)</span>. 
+                මම <span class="highlight">Fullstack Developer</span> කෙනෙක් වගේම <span class="highlight">Logo Designer</span> කෙනෙක් සහ <span class="highlight">Game Developer</span> කෙනෙක් විදිහට කටයුතු කරනවා. 
+                තාක්ෂණය සහ නිර්මාණශීලීත්වය භාවිතා කරලා ඔයාගේ හීන සැබෑ කරන්න මට පුළුවන්!
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="price-card" style="border-color: var(--neon-gold);">
+            <i class="fas fa-gift fa-3x" style="color: var(--neon-gold);"></i>
+            <h3 style="margin-top: 15px;">Mega Combo</h3>
+            <div class="price" style="color: var(--neon-gold);">SPECIAL</div>
+            <p style="font-size: 0.85rem; margin-bottom: 20px;">Buy 2 Games & Get 3 Logos FREE!</p>
+            <a href="https://wa.me/94740979400?text=I%20want%20the%20Mega%20Combo%20Offer" class="buy-btn" style="border-color: var(--neon-gold); color: var(--neon-gold);">Claim Offer</a>
+        </div>
+
+        <div class="price-card">
+            <i class="fas fa-pen-nib fa-3x" style="color: var(--neon-pink);"></i>
+            <h3 style="margin-top: 15px;">Logo Design</h3>
+            <div class="price">Rs. 200</div>
+            <a href="https://wa.me/94740979400?text=I%20want%20a%20Logo%20Design" class="buy-btn" style="border-color: var(--neon-pink); color: var(--neon-pink);">Order Now</a>
+        </div>
+
+        <div class="price-card">
+            <i class="fas fa-code fa-3x"></i>
+            <h3 style="margin-top: 15px;">Web Development</h3>
+            <div class="price">Rs. 25,000</div>
+            <a href="https://wa.me/94740979400?text=I%20want%20a%20Web%20Project" class="buy-btn">Order Now</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 INDUWARA DINETH | SL TECH SUN</p>
+        <a href="https://github.com" class="gh-link"><i class="fab fa-github"></i> Powered by GitHub Hosting</a>
+    </footer>
+
+    <script>
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+        window.addEventListener('mousemove', (e) => {
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+            outline.animate({ left: e.clientX - 17 + 'px', top: e.clientY - 17 + 'px' }, { duration: 500, fill: "forwards" });
+        });
+
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let particles = [];
+        for(let i=0; i<80; i++) { particles.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, size: Math.random()*2, speedY: Math.random()*0.4 + 0.1 }); }
+        function animate() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            ctx.fillStyle = "rgba(0, 242, 255, 0.2)";
+            particles.forEach(p => {
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2); ctx.fill();
+                p.y -= p.speedY; if(p.y < 0) p.y = canvas.height;
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
